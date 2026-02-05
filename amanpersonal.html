@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine 💖</title>
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6ea;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .container {
+            position: relative;
+            width: 360px;
+            height: 220px;
+        }
+
+        button {
+            padding: 12px 22px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            position: absolute;
+            border-radius: 8px;
+        }
+
+        #yes {
+            left: 50px;
+            top: 100px;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #no {
+            left: 220px;
+            top: 100px;
+            background-color: #f44336;
+            color: white;
+        }
+
+        .question-box {
+            display: none;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        .next-btn {
+            position: static;
+            margin-top: 15px;
+            background-color: #ff4d6d;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="title">Will you be my Valentine? 💖</h1>
+
+    <div class="container" id="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+
+    <div class="question-box" id="questionBox">
+        <h2 id="question"></h2>
+        <input type="text" id="answer" placeholder="Type your answer here 💌">
+        <br>
+        <button class="next-btn" onclick="nextQuestion()">Next</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("no");
+        const container = document.querySelector(".container");
+
+        noBtn.addEventListener("mouseenter", () => {
+            const maxX = container.clientWidth - noBtn.offsetWidth;
+            const maxY = container.clientHeight - noBtn.offsetHeight;
+
+            noBtn.style.left = Math.random() * maxX + "px";
+            noBtn.style.top = Math.random() * maxY + "px";
+        });
+
+        const questions = [
+            "mujhe kon si chocolate pasand? 😊",
+            "mujhe kaha jana zada pasand ddn mai? 🌹",
+            "what do you like about me the most? 💕"
+        ];
+
+        let index = 0;
+
+        document.getElementById("yes").onclick = () => {
+            document.getElementById("buttons").style.display = "none";
+            document.getElementById("questionBox").style.display = "block";
+            document.getElementById("question").innerText = questions[index];
+        };
+
+        function nextQuestion() {
+            index++;
+            document.getElementById("answer").value = "";
+
+            if (index < questions.length) {
+                document.getElementById("question").innerText = questions[index];
+            } else {
+                document.getElementById("questionBox").innerHTML = `
+                    <h2>Yayyy! 💖💖</h2>
+                    <p>Happy Valentine’s Day ❤️<br>
+                    abb batao ghar kab aana hai mujhe? 😄🌹</p>
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>
